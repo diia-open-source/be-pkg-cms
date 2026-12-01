@@ -45,13 +45,24 @@ describe('CmsService', () => {
             await service.getList(collectionType, options, dataMapper)
 
             expect(httpService.get).toHaveBeenCalledTimes(1)
-            expect(httpService.get).toHaveBeenCalledWith(`/api/${collectionType}?pagination[page]=1&pagination[pageSize]=10`, {
+            expect(httpService.get).toHaveBeenCalledWith(`/api/${collectionType}?pagination[page]=1&pagination[pageSize]=10&locale=uk`, {
                 baseUrl: `${strapiConfig.host}:${strapiConfig.port}`,
                 headers: { Authorization: `Bearer ${strapiConfig.token}` },
                 httpsAgent: expect.any(Object),
                 timeout: 30000,
                 metricLabel: MetricLabels.strapiGetList,
             })
+        })
+
+        it('should request entries in the given locale', async () => {
+            httpService.get.mockResolvedValueOnce({ isOk: true, body: { ...data }, statusCode: 200 })
+
+            await service.getList(collectionType, { ...options, locale: 'en' }, dataMapper)
+
+            expect(httpService.get).toHaveBeenCalledExactlyOnceWith(
+                `/api/${collectionType}?pagination[page]=1&pagination[pageSize]=10&locale=en`,
+                expect.objectContaining({ metricLabel: MetricLabels.strapiGetList }),
+            )
         })
 
         it('should throw an error if httpService returns a non-OK status code', async () => {
@@ -97,7 +108,7 @@ describe('CmsService', () => {
             const response = await service.getLatestRecord(collectionType, options, dataMapper)
 
             expect(httpService.get).toHaveBeenCalledWith(
-                `/api/${collectionType}?pagination[page]=1&pagination[pageSize]=1&sort=updatedAt%3Adesc`,
+                `/api/${collectionType}?pagination[page]=1&pagination[pageSize]=1&sort=updatedAt%3Adesc&locale=uk`,
                 {
                     baseUrl: `${strapiConfig.host}:${strapiConfig.port}`,
                     headers: { Authorization: `Bearer ${strapiConfig.token}` },

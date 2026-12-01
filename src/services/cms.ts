@@ -2,7 +2,7 @@ import { Agent } from 'node:https'
 
 import * as qs from 'qs'
 
-import { ServiceUnavailableError } from '@diia-inhouse/errors'
+import { InternalServerError } from '@diia-inhouse/errors'
 import { HttpClientResponse, HttpClientService } from '@diia-inhouse/http'
 import { HttpStatusCode, Logger } from '@diia-inhouse/types'
 
@@ -16,6 +16,8 @@ import {
     Response,
     StrapiConfig,
 } from '../interfaces/index.js'
+
+const defaultLocale = 'uk'
 
 export class CmsService {
     constructor(
@@ -79,7 +81,8 @@ export class CmsService {
         options: GetListOptions<T>,
         metricLabel: MetricLabel,
     ): Promise<HttpClientResponse<T>> {
-        const path = `/api/${collectionType}?${qs.stringify(options, { encodeValuesOnly: true })}`
+        const query = qs.stringify({ ...options, locale: options.locale ?? defaultLocale }, { encodeValuesOnly: true })
+        const path = `/api/${collectionType}?${query}`
 
         this.logger.info(`StrapiService: request data`, { collectionType, path })
 
@@ -96,7 +99,7 @@ export class CmsService {
 
             this.logger.error('StrapiService: failed to retrieve data', { statusCode, body })
 
-            throw new ServiceUnavailableError('StrapiService: failed to retrieve data')
+            throw new InternalServerError('StrapiService: failed to retrieve data')
         }
 
         this.logger.info(`StrapiService: data retrieved`, { collectionType, body: response?.body })

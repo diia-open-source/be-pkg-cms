@@ -18,6 +18,7 @@ export interface GetListOptions<T> {
     populate?: string | string[] | Record<string, GetListOptions<T>>
     sort?: string | string[]
     pagination?: CmsPaginationOptions
+    locale?: string
 }
 
 export interface CmsQuerySelector<T> {
