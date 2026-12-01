@@ -45,7 +45,7 @@ describe('CmsService', () => {
             await service.getList(collectionType, options, dataMapper)
 
             expect(httpService.get).toHaveBeenCalledTimes(1)
-            expect(httpService.get).toHaveBeenCalledWith(`/api/${collectionType}?pagination[page]=1&pagination[pageSize]=10&locale=uk`, {
+            expect(httpService.get).toHaveBeenCalledWith(`/api/${collectionType}?pagination[page]=1&pagination[pageSize]=10`, {
                 baseUrl: `${strapiConfig.host}:${strapiConfig.port}`,
                 headers: { Authorization: `Bearer ${strapiConfig.token}` },
                 httpsAgent: expect.any(Object),
@@ -108,7 +108,7 @@ describe('CmsService', () => {
             const response = await service.getLatestRecord(collectionType, options, dataMapper)
 
             expect(httpService.get).toHaveBeenCalledWith(
-                `/api/${collectionType}?pagination[page]=1&pagination[pageSize]=1&sort=updatedAt%3Adesc&locale=uk`,
+                `/api/${collectionType}?pagination[page]=1&pagination[pageSize]=1&sort=updatedAt%3Adesc`,
                 {
                     baseUrl: `${strapiConfig.host}:${strapiConfig.port}`,
                     headers: { Authorization: `Bearer ${strapiConfig.token}` },

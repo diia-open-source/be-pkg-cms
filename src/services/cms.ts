@@ -17,8 +17,6 @@ import {
     StrapiConfig,
 } from '../interfaces/index.js'
 
-const defaultLocale = 'uk'
-
 export class CmsService {
     constructor(
         private readonly cmsConfig: StrapiConfig,
@@ -81,8 +79,7 @@ export class CmsService {
         options: GetListOptions<T>,
         metricLabel: MetricLabel,
     ): Promise<HttpClientResponse<T>> {
-        const query = qs.stringify({ ...options, locale: options.locale ?? defaultLocale }, { encodeValuesOnly: true })
-        const path = `/api/${collectionType}?${query}`
+        const path = `/api/${collectionType}?${qs.stringify(options, { encodeValuesOnly: true })}`
 
         this.logger.info(`StrapiService: request data`, { collectionType, path })
 
