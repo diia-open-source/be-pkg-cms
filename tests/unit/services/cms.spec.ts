@@ -48,7 +48,6 @@ describe('CmsService', () => {
             expect(httpService.get).toHaveBeenCalledWith(`/api/${collectionType}?pagination[page]=1&pagination[pageSize]=10`, {
                 baseUrl: `${strapiConfig.host}:${strapiConfig.port}`,
                 headers: { Authorization: `Bearer ${strapiConfig.token}` },
-                httpsAgent: expect.any(Object),
                 timeout: 30000,
                 metricLabel: MetricLabels.strapiGetList,
             })
@@ -112,7 +111,6 @@ describe('CmsService', () => {
                 {
                     baseUrl: `${strapiConfig.host}:${strapiConfig.port}`,
                     headers: { Authorization: `Bearer ${strapiConfig.token}` },
-                    httpsAgent: expect.any(Object),
                     timeout: 30000,
                     metricLabel: MetricLabels.strapiGetLatestRecord,
                 },

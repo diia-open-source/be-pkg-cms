@@ -1,5 +1,3 @@
-import { Agent } from 'node:https'
-
 import * as qs from 'qs'
 
 import { InternalServerError } from '@diia-inhouse/errors'
@@ -87,7 +85,6 @@ export class CmsService {
             baseUrl: `${this.cmsConfig.host}:${this.cmsConfig?.port}`,
             headers: { Authorization: `Bearer ${this.cmsConfig.token}` },
             timeout: 30000,
-            httpsAgent: new Agent({ rejectUnauthorized: false }),
             metricLabel,
         })
 
